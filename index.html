@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="description"
+    content="Narendra DAIRY POINT — Milk Dairy Billing Software (Hindi + English) — Private Bill, VLC Milk Bill & VLC Pro Data Bill" />
+  <title>Narendra DAIRY POINT — मिल्क डेयरी बिलिंग सॉफ्टवेयर</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=17" />
+</head>
+
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Milk Drop Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-card">
+      <div class="drop-loader">
+        <svg viewBox="0 0 80 100" class="drop-svg">
+          <defs>
+            <clipPath id="dropClip">
+              <path d="M40 6 C40 6 72 46 72 68 C72 85.67 57.67 96 40 96 C22.33 96 8 85.67 8 68 C8 46 40 6 40 6 Z" />
+            </clipPath>
+          </defs>
+          <path class="drop-outline"
+            d="M40 6 C40 6 72 46 72 68 C72 85.67 57.67 96 40 96 C22.33 96 8 85.67 8 68 C8 46 40 6 40 6 Z" />
+          <g clip-path="url(#dropClip)">
+            <path class="drop-wave" d="M0 55 Q 20 45, 40 55 T 80 55 T 120 55 L 120 110 L 0 110 Z" />
+          </g>
+        </svg>
+      </div>
+      <div class="preloader-brand">Narendra <span>DAIRY POINT</span></div>
+      <div class="preloader-sub">Hindi + English · Fat &amp; SNF Dairy Suite</div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav="dashboard">
+          <div class="brand-logo">
+            <svg viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M18 2C18 2 33 19.5 33 28.5C33 36.5081 26.2843 40 18 40C9.71573 40 3 36.5081 3 28.5C3 19.5 18 2 18 2Z"
+                fill="url(#brandGrad)" />
+              <path d="M11.5 28C11.5 31.866 14.4101 35 18 35" stroke="white" stroke-width="2.2" stroke-linecap="round"
+                opacity="0.85" />
+              <defs>
+                <linearGradient id="brandGrad" x1="3" y1="2" x2="33" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38BDF8" />
+                  <stop offset="1" stop-color="#2563EB" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name"><b data-i18n="brandMain">Narendra</b><span
+                data-i18n="brandAccent">DAIRY POINT</span></span>
+            <span class="brand-tag" data-i18n="brandTag">Private + VLC + Pro Data PWA</span>
+          </div>
+        </a>
+        <button id="collapse-sidebar-btn" class="icon-btn hide-mobile" aria-label="Collapse Sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-section-label" data-i18n="mainMenu">मुख्य मेन्यू</div>
+      <nav class="sidebar-nav">
+        <div class="nav-indicator" aria-hidden="true"></div>
+
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="2" />
+              <rect x="14" y="3" width="7" height="5" rx="2" />
+              <rect x="14" y="12" width="7" height="9" rx="2" />
+              <rect x="3" y="16" width="7" height="5" rx="2" />
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="navDashboard">डैशबोर्ड</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="billing">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+              <path d="M8 7h8" />
+              <path d="M8 11h8" />
+              <path d="M8 15h5" />
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="navBilling">निजी दूध एंट्री व बिल</span>
+          <span class="nav-badge pulse-badge" data-i18n="navBillingBadge">Private</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="customers">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="navCustomers">निजी खाते व बही</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="collection">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="navCollection">फैट व SNF रेट चार्ट</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="reports">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M3 3v18h18" />
+              <path d="m19 9-5 5-4-4-3 3" />
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="navReports">रिपोर्ट्स व बिल PDF</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="vlc">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="16" y2="17" />
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="navVlcBill">VLC मिल्क बिल (फॉर्मेट)</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="vlc-pro">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <path d="M9 15l2 2 4-4" />
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="navVlcProBill">VLC Pro Data बिल</span>
+          <span class="nav-badge prodata-badge">95/5</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="dairy-status-card">
+          <div class="status-pulse">
+            <span class="dot-live"></span>
+            <span data-i18n="chillerUnit">चिलर टैंक #1</span>
+          </div>
+          <div class="temp-readout">3.8°C <span class="badge-ok" data-i18n="chillerSafe">सुरक्षित</span></div>
+          <div class="mini-progress">
+            <div class="mini-progress-fill" id="sidebar-tank-bar" style="width: 78%"></div>
+          </div>
+          <small id="sidebar-tank-text">1,560 / 2,000 KG</small>
+        </div>
+
+        <button id="pwa-install-btn" class="btn btn-outline btn-sm" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span data-i18n="installPwa">ऐप इंस्टॉल करें (PWA)</span>
+        </button>
+
+        <button id="reset-demo-btn" class="reset-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span data-i18n="resetDemo">डेमो डेटा रीसेट करें</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn show-mobile" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">डेयरी डैशबोर्ड</h1>
+            <p id="page-subtitle" class="page-subtitle">दूध की खरीद, बिक्री, फैट-SNF और खाते का पूरा हिसाब</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Language Switcher (Hindi / English) -->
+          <div class="lang-switcher" id="lang-switcher" data-active="hi" role="group" aria-label="Language">
+            <div class="lang-pill" aria-hidden="true"></div>
+            <button type="button" class="lang-btn active" data-lang="hi">हिंदी</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+
+          <!-- Shift Switcher -->
+          <div class="shift-switcher" role="group" aria-label="Shift">
+            <div class="shift-pill" aria-hidden="true"></div>
+            <button class="shift-btn active" data-shift="morning" data-i18n="shiftMorning">☀️ सुबह</button>
+            <button class="shift-btn" data-shift="evening" data-i18n="shiftEvening">🌙 शाम</button>
+          </div>
+
+          <div class="live-clock" id="live-clock">--:--:--</div>
+
+          <button id="theme-toggle" class="icon-btn theme-btn" aria-label="Toggle Theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <div class="topbar-action-pair">
+            <button class="btn btn-private ripple-btn" id="topbar-private-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span data-i18n="btnPrivateEntry">Private (निजी)</span>
+            </button>
+            <button class="btn btn-primary ripple-btn" id="topbar-vlc-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="12" y1="18" x2="12" y2="12" />
+                <line x1="9" y1="15" x2="15" y2="15" />
+              </svg>
+              <span data-i18n="btnVlcEntry">VLC बिल</span>
+            </button>
+            <button class="btn btn-prodata ripple-btn" id="topbar-vlc-pro-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="M9 15l2 2 4-4" />
+              </svg>
+              <span data-i18n="btnVlcProEntry">VLC Pro Data</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+        <section id="view-dashboard" class="view active">
+          <!-- 3 Quick Action Buttons: Private, VLC & VLC Pro Data -->
+          <div class="entry-mode-banner">
+            <button type="button" class="entry-mode-btn private-mode ripple-btn" id="dash-private-btn">
+              <div class="entry-mode-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
+              <div class="entry-mode-text">
+                <strong data-i18n="dashNewPrivateTitle">नई Private एंट्री</strong>
+                <span data-i18n="dashNewPrivateSub">निजी खाता के लिए नई दूध एंट्री खोलें</span>
+              </div>
+              <span class="entry-mode-arrow">+</span>
+            </button>
+            <button type="button" class="entry-mode-btn vlc-mode ripple-btn" id="dash-vlc-btn">
+              <div class="entry-mode-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="8" y1="13" x2="16" y2="13" />
+                  <line x1="8" y1="17" x2="16" y2="17" />
+                </svg>
+              </div>
+              <div class="entry-mode-text">
+                <strong data-i18n="dashNewVlcTitle">नई VLC एंट्री</strong>
+                <span data-i18n="dashNewVlcSub">नया VLC मिल्क बिल व स्टेटमेंट खोलें</span>
+              </div>
+              <span class="entry-mode-arrow">+</span>
+            </button>
+            <button type="button" class="entry-mode-btn prodata-mode ripple-btn" id="dash-vlc-pro-btn">
+              <div class="entry-mode-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <path d="M9 15l2 2 4-4" />
+                </svg>
+              </div>
+              <div class="entry-mode-text">
+                <strong data-i18n="dashNewVlcProTitle">नई VLC Pro Data एंट्री</strong>
+                <span data-i18n="dashNewVlcProSub">95/5 प्रो डेटा बिल (CLR, Bank Deduction, Net Payable)</span>
+              </div>
+              <span class="entry-mode-arrow">+</span>
+            </button>
+          </div>
+
+          <div class="kpi-grid stagger-group">
+            <article class="kpi-card hover-lift">
+              <div class="kpi-top">
+                <div class="kpi-icon kpi-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                  </svg>
+                </div>
+                <span class="trend-badge up" data-i18n="kpiShiftBadge">सुबह + शाम</span>
+              </div>
+              <div class="kpi-value" data-counter="0" id="kpi-litres">0 KG</div>
+              <div class="kpi-label" data-i18n="kpiVolumeLabel">आज का कुल दूध संग्रह</div>
+              <div class="kpi-sparkline" id="spark-litres"></div>
+            </article>
+
+            <article class="kpi-card hover-lift">
+              <div class="kpi-top">
+                <div class="kpi-icon kpi-emerald">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 3h12" />
+                    <path d="M6 8h12" />
+                    <path d="m6 13 8.5 8" />
+                    <path d="M6 13h3" />
+                    <path d="M9 13c6.667 0 6.667-10 0-10" />
+                  </svg>
+                </div>
+                <span class="trend-badge up" data-i18n="kpiTradeBadge">खरीद + बिक्री</span>
+              </div>
+              <div class="kpi-value" data-counter="0" id="kpi-revenue">₹0</div>
+              <div class="kpi-label" data-i18n="kpiRevenueLabel">आज का कुल कारोबार</div>
+              <div class="kpi-sparkline" id="spark-revenue"></div>
+            </article>
+
+            <article class="kpi-card hover-lift">
+              <div class="kpi-top">
+                <div class="kpi-icon kpi-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <span class="trend-badge warn" id="kpi-due-count">0</span>
+              </div>
+              <div class="kpi-value" data-counter="0" id="kpi-dues">₹0</div>
+              <div class="kpi-label" data-i18n="kpiDueLabel">कुल शेष / पिछला बकाया</div>
+              <div class="kpi-sparkline" id="spark-dues"></div>
+            </article>
+
+            <article class="kpi-card hover-lift">
+              <div class="kpi-top">
+                <div class="kpi-icon kpi-purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </div>
+                <span class="trend-badge up" data-i18n="kpiActiveBadge">सक्रिय</span>
+              </div>
+              <div class="kpi-value" data-counter="0" id="kpi-customers">0</div>
+              <div class="kpi-label" data-i18n="kpiAccountsLabel">सक्रिय निजी खाते</div>
+              <div class="kpi-sparkline" id="spark-customers"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-mid-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="weeklyChartTitle">साप्ताहिक दूध संग्रह एवं राशि</h2>
+                  <p class="card-sub" data-i18n="weeklyChartSub">पिछले 7 दिनों का गाय बनाम भैंस का दूध</p>
+                </div>
+                <div class="segmented-control" id="chart-metric-toggle">
+                  <button class="seg-btn active" data-metric="litres" data-i18n="metricVolume">मात्रा (KG/L)</button>
+                  <button class="seg-btn" data-metric="revenue" data-i18n="metricRevenue">राशि (₹)</button>
+                </div>
+              </div>
+              <div class="chart-container" id="weekly-chart-container">
+                <svg id="weekly-chart-svg" class="weekly-chart-svg" viewBox="0 0 680 250"
+                  preserveAspectRatio="none"></svg>
+                <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="dot cow"></i> <span data-i18n="legendCow">गाय का दूध</span></span>
+                <span class="legend-item"><i class="dot buffalo"></i> <span data-i18n="legendBuffalo">भैंस का
+                    दूध</span></span>
+                <span class="legend-item"><i class="dot revenue"></i> <span data-i18n="legendRevenue">कुल
+                    राशि</span></span>
+              </div>
+            </div>
+
+            <div class="card tanks-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="tanksTitle">लाइव मिल्क टैंक</h2>
+                  <p class="card-sub" data-i18n="tanksSub">गाय व भैंस दूध का वर्तमान स्टॉक</p>
+                </div>
+                <span class="pill-live"><span class="dot-live"></span> <span data-i18n="liveBadge">लाइव</span></span>
+              </div>
+              <div class="tanks-grid">
+                <div class="tank-box">
+                  <div class="tank-glass">
+                    <div class="liquid-fill cow-liquid" id="tank-cow-fill" style="--level: 74%">
+                      <svg class="wave-svg" viewBox="0 0 200 40" preserveAspectRatio="none">
+                        <path class="wave-path wave-back"
+                          d="M0 20 Q 25 5, 50 20 T 100 20 T 150 20 T 200 20 L 200 45 L 0 45 Z" />
+                        <path class="wave-path wave-front"
+                          d="M0 20 Q 25 35, 50 20 T 100 20 T 150 20 T 200 20 L 200 45 L 0 45 Z" />
+                      </svg>
+                    </div>
+                    <div class="tank-overlay-text">
+                      <span class="tank-pct" id="tank-cow-pct">74%</span>
+                      <span class="tank-litres" id="tank-cow-litres">740 KG</span>
+                    </div>
+                  </div>
+                  <div class="tank-meta">
+                    <strong data-i18n="cowTankTitle">गाय का दूध टैंक</strong>
+                    <span data-i18n="cowTankMeta">औसत 4.4% फैट · 8.5 SNF</span>
+                  </div>
+                </div>
+
+                <div class="tank-box">
+                  <div class="tank-glass">
+                    <div class="liquid-fill buffalo-liquid" id="tank-buffalo-fill" style="--level: 82%">
+                      <svg class="wave-svg" viewBox="0 0 200 40" preserveAspectRatio="none">
+                        <path class="wave-path wave-back"
+                          d="M0 20 Q 25 5, 50 20 T 100 20 T 150 20 T 200 20 L 200 45 L 0 45 Z" />
+                        <path class="wave-path wave-front"
+                          d="M0 20 Q 25 35, 50 20 T 100 20 T 150 20 T 200 20 L 200 45 L 0 45 Z" />
+                      </svg>
+                    </div>
+                    <div class="tank-overlay-text">
+                      <span class="tank-pct" id="tank-buffalo-pct">82%</span>
+                      <span class="tank-litres" id="tank-buffalo-litres">820 KG</span>
+                    </div>
+                  </div>
+                  <div class="tank-meta">
+                    <strong data-i18n="buffaloTankTitle">भैंस का दूध टैंक</strong>
+                    <span data-i18n="buffaloTankMeta">औसत 7.2% फैट · 9.0 SNF</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-bottom-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="recentBillsTitle">ताज़ा दूध एंट्री व बिल</h2>
+                  <p class="card-sub" data-i18n="recentBillsSub">सुबह और शाम की नवीनतम खरीद-बिक्री</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="reports" data-i18n="viewAll">सभी देखें →</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="thBillNo">बिल नं.</th>
+                      <th data-i18n="thAccount">खाता (प्रकार)</th>
+                      <th data-i18n="thMilkQual">दूध व गुणवत्ता</th>
+                      <th data-i18n="thShift">शिफ्ट</th>
+                      <th data-i18n="thAmount">राशि</th>
+                      <th data-i18n="thStatus">स्थिति</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-bills-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="quickActionsTitle">त्वरित एंट्री विकल्प</h2>
+                  <p class="card-sub" data-i18n="quickActionsSub">क्लिक करके तुरंत दूध एंट्री शुरू करें</p>
+                </div>
+              </div>
+              <div class="rate-card-list" id="quick-rate-cards"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. PRIVATE MILK ENTRY (STEP-BY-STEP) ==================== -->
+        <section id="view-billing" class="view">
+          <div class="billing-layout">
+            <div class="card billing-builder">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="posTitle">निजी दूध एंट्री (स्टेप-बाय-स्टेप बिलिंग)</h2>
+                  <p class="card-sub" data-i18n="posSub">हर स्टेप में वैल्यू भरकर Enter दबाएं — अगला स्टेप अपने आप
+                    खुलेगा</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="autosave-pill" id="pos-autosave-pill" data-i18n="autoSavedReady">✓ ऑटो सेव चालू</span>
+                  <button type="button" id="pos-expand-toggle" class="btn btn-outline btn-sm"
+                    data-i18n="showAllSteps">सभी स्टेप खोलें</button>
+                  <span class="invoice-no-badge" id="pos-bill-number">#MILK-1048</span>
+                </div>
+              </div>
+
+              <!-- Step Progress Bar: Date -> M & E -> Rate -> S.C. -> Qty -> Fat -> Bill (Rate & S.C. hide after 1-time entry; NO SNF) -->
+              <div class="wizard-stepper vlc-wizard-stepper" id="pos-wizard-stepper" role="tablist" aria-label="Entry Steps">
+                <button type="button" class="wiz-pill active" data-step-jump="1"><span>1</span> Date</button>
+                <button type="button" class="wiz-pill" data-step-jump="2"><span>2</span> M/E</button>
+                <button type="button" class="wiz-pill" data-step-jump="3"><span>3</span> Rate</button>
+                <button type="button" class="wiz-pill" data-step-jump="4"><span>4</span> S.C.</button>
+                <button type="button" class="wiz-pill" data-step-jump="5"><span>5</span> Qty</button>
+                <button type="button" class="wiz-pill" data-step-jump="6"><span>6</span> Fat</button>
+                <button type="button" class="wiz-pill" data-step-jump="7"><span>7</span> Bill</button>
+              </div>
+
+              <!-- Step-by-Step Progressive Cards -->
+              <div class="wizard-steps" id="pos-wizard-steps">
+                <!-- STEP 1: Date -->
+                <div class="wizard-step active" data-step="1">
+                  <div class="wizard-step-head" data-step-jump="1">
+                    <span class="step-badge">1</span>
+                    <strong data-i18n="step1Title">तारीख (Date)</strong>
+                    <span class="step-summary" id="sum-step-1">--/--/----</span>
+                  </div>
+                  <div class="wizard-step-body">
+                    <div class="label-row">
+                      <label for="pos-date-input" data-i18n="dateOnlyLabel">तारीख (DD/MM/YYYY)</label>
+                      <button type="button" id="pos-now-btn" class="text-btn" data-i18n="fillNowBtn">आज / Now</button>
+                    </div>
+                    <div class="step-inline-row">
+                      <input type="text" id="pos-date-input" class="input-control step-enter-input" data-step-from="1"
+                        data-next="2" placeholder="DD/MM/YYYY (जैसे 25/12/2026)" autocomplete="off" style="flex:1;" />
+                      <button type="button" class="btn btn-primary step-next-btn ripple-btn" data-step-from="1"
+                        data-next="2" data-i18n="nextStepBtn">Enter / आगे →</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- STEP 2: M & E (Morning / Evening) -->
+                <div class="wizard-step locked" data-step="2">
+                  <div class="wizard-step-head" data-step-jump="2">
+                    <span class="step-badge">2</span>
+                    <strong data-i18n="step2Title">शिफ्ट (M &amp; E)</strong>
+                    <span class="step-summary" id="sum-step-2">M</span>
+                  </div>
+                  <div class="wizard-step-body">
+                    <div class="step-inline-row">
+                      <div class="me-toggle-group" id="pos-me-toggle" role="group" aria-label="Morning or Evening">
+                        <button type="button" class="me-pill active" data-time="M" data-i18n="shiftMLabel">M (सुबह / Morning)</button>
+                        <button type="button" class="me-pill" data-time="E" data-i18n="shiftELabel">E (शाम / Evening)</button>
+                      </div>
+                      <button type="button" class="btn btn-primary step-next-btn ripple-btn" data-step-from="2"
+                        data-next="3" data-i18n="nextStepBtn">Enter / आगे →</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- STEP 3: Fixed Rate One Time (₹) — Hides after 1st entry -->
+                <div class="wizard-step locked" data-step="3">
+                  <div class="wizard-step-head" data-step-jump="3">
+                    <span class="step-badge">3</span>
+                    <strong data-i18n="step3Title">रेट फिक्स करें (एक बार / Fixed Rate ₹)</strong>
+                    <span class="step-summary" id="sum-step-3">₹60.00</span>
+                  </div>
+                  <div class="wizard-step-body">
+                    <label for="pos-rate-input"><span data-i18n="rateInputLabel">रेट (₹ प्रति KG / लीटर):</span> (<span
+                        id="pos-rate-unit">KG</span>)</label>
+                    <div class="step-inline-row">
+                      <div class="num-unit-box" style="flex:1;">
+                        <input type="number" id="pos-rate-input" class="input-control step-enter-input"
+                          data-step-from="3" data-next="4" min="1" step="0.01" value="60.00" />
+                        <span>₹</span>
+                      </div>
+                      <button type="button" class="btn btn-primary step-next-btn ripple-btn" data-step-from="3"
+                        data-next="4" data-i18n="nextStepBtn">Enter / आगे →</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- STEP 4: S.C. (Code) — Hides after 1st entry -->
+                <div class="wizard-step locked" data-step="4">
+                  <div class="wizard-step-head" data-step-jump="4">
+                    <span class="step-badge">4</span>
+                    <strong data-i18n="step4Title">S.C. (Code)</strong>
+                    <span class="step-summary" id="sum-step-4">101</span>
+                  </div>
+                  <div class="wizard-step-body">
+                    <div class="step-inline-row">
+                      <div class="form-group" style="margin-bottom:0;flex:1;">
+                        <label for="pos-sc-input">S.C. (Code)</label>
+                        <input type="text" id="pos-sc-input" class="input-control step-enter-input" data-step-from="4"
+                          data-next="5" value="101" placeholder="101" />
+                      </div>
+                      <div class="form-group" style="margin-bottom:0;flex:1.4;">
+                        <label for="pos-sc-name" data-i18n="scNameLabel">नाम (S.N.)</label>
+                        <input type="text" id="pos-sc-name" class="input-control"
+                          data-i18n-placeholder="scNamePlaceholder" placeholder="कोड का नाम" />
+                      </div>
+                      <button type="button" class="btn btn-primary step-next-btn ripple-btn" data-step-from="4"
+                        data-next="5" data-i18n="nextStepBtn">Enter / आगे →</button>
+                    </div>
+                    <p id="pos-sc-lookup" class="sc-inline-hint"></p>
+                  </div>
+                </div>
+
+                <!-- STEP 5: Milk Quantity -->
+                <div class="wizard-step locked" data-step="5">
+                  <div class="wizard-step-head" data-step-jump="5">
+                    <span class="step-badge">5</span>
+                    <strong data-i18n="step5Title">दूध की मात्रा</strong>
+                    <span class="step-summary" id="sum-step-5">10.0 KG</span>
+                  </div>
+                  <div class="wizard-step-body">
+                    <div class="label-row">
+                      <label for="pos-qty-input" data-i18n="milkQtyLabel">दूध की मात्रा</label>
+                      <div class="segmented-control mini-seg" id="unit-toggle">
+                        <button type="button" class="seg-btn active" data-unit="KG">KG</button>
+                        <button type="button" class="seg-btn" data-unit="Litre" data-i18n="unitLitre">लीटर</button>
+                      </div>
+                    </div>
+                    <div class="step-inline-row">
+                      <div class="qty-stepper" style="flex:1;">
+                        <button type="button" class="stepper-btn" id="qty-minus">−</button>
+                        <input type="number" id="pos-qty-input" class="step-enter-input" data-step-from="5"
+                          data-next="6" value="10.0" min="0.5" step="0.5" />
+                        <button type="button" class="stepper-btn" id="qty-plus">+</button>
+                      </div>
+                      <button type="button" class="btn btn-primary step-next-btn ripple-btn" data-step-from="5"
+                        data-next="6" data-i18n="nextStepBtn">Enter / आगे →</button>
+                    </div>
+                    <div class="qty-presets">
+                      <button type="button" class="chip-btn" data-qty="2">2</button>
+                      <button type="button" class="chip-btn" data-qty="5">5</button>
+                      <button type="button" class="chip-btn active" data-qty="10">10</button>
+                      <button type="button" class="chip-btn" data-qty="20">20</button>
+                      <button type="button" class="chip-btn" data-qty="50">50</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- STEP 6: Fat % -->
+                <div class="wizard-step locked" data-step="6">
+                  <div class="wizard-step-head" data-step-jump="6">
+                    <span class="step-badge">6</span>
+                    <strong data-i18n="step6Title">फैट (Fat %)</strong>
+                    <span class="step-summary" id="sum-step-6">7.2%</span>
+                  </div>
+                  <div class="wizard-step-body">
+                    <label for="pos-fat-input" data-i18n="fatLabel">फैट (Fat %):</label>
+                    <div class="step-inline-row">
+                      <div class="num-unit-box" style="flex:1;">
+                        <input type="number" id="pos-fat-input" class="input-control step-enter-input"
+                          data-step-from="6" data-next="7" min="1.0" max="15.0" step="0.1" value="7.2" />
+                        <span>%</span>
+                      </div>
+                      <button type="button" class="btn btn-primary step-next-btn ripple-btn" data-step-from="6"
+                        data-next="7" data-i18n="nextStepBtn">Enter / आगे →</button>
+                    </div>
+                    <input type="range" id="pos-fat-slider" min="3.0" max="9.5" step="0.1" value="7.2"
+                      class="range-slider" aria-label="Fat slider" />
+                  </div>
+                </div>
+
+                <!-- STEP 7: Add to Bill & Payment -->
+                <div class="wizard-step locked" data-step="7">
+                  <div class="wizard-step-head" data-step-jump="7">
+                    <span class="step-badge">7</span>
+                    <strong data-i18n="step7Title">बिल में जोड़ें</strong>
+                    <span class="step-summary" id="sum-step-7">₹600.00</span>
+                  </div>
+                  <div class="wizard-step-body">
+                    <div class="pos-add-row">
+                      <div class="line-preview">
+                        <span data-i18n="lineTotalLabel">इस एंट्री की राशि:</span> <strong
+                          id="pos-line-preview">₹739.20</strong>
+                      </div>
+                      <button type="button" id="pos-add-item-btn" class="btn btn-secondary ripple-btn"
+                        data-i18n="addToBillBtn">
+                        + बिल में जोड़ें (Enter)
+                      </button>
+                    </div>
+
+                    <div class="cart-section">
+                      <div class="cart-header">
+                        <span><span data-i18n="billItemsLabel">बिल आइटम</span> (<span id="cart-count">0</span>)</span>
+                        <button type="button" id="clear-cart-btn" class="text-btn danger" data-i18n="clearAll">सभी
+                          हटाएं</button>
+                      </div>
+                      <div id="pos-cart-list" class="cart-list"></div>
+                    </div>
+
+                    <div class="pos-footer-options">
+                      <div class="form-group" style="margin-bottom:0;">
+                        <label for="pos-paid-amount" data-i18n="paidAdvanceLabel">भुगतान / एडवांस (₹)</label>
+                        <input type="number" id="pos-paid-amount" class="input-control step-save-input" value="0"
+                          min="0" step="1" data-i18n-placeholder="paidPlaceholder" placeholder="जितना पैसा दिया/मिला" />
+                      </div>
+                      <div class="form-group" style="margin-bottom:0;">
+                        <label data-i18n="paymentModeLabel">भुगतान का तरीका</label>
+                        <div class="payment-pills" id="pos-payment-mode">
+                          <button type="button" class="pay-pill active" data-mode="cash" data-i18n="payCash">💵
+                            नकद</button>
+                          <button type="button" class="pay-pill" data-mode="upi" data-i18n="payUpi">📱 UPI</button>
+                          <button type="button" class="pay-pill" data-mode="credit" data-i18n="payCredit">📒
+                            उधार</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: VLC Milk Bill Table Receipt -->
+            <div class="receipt-column">
+              <div class="thermal-receipt vlc-pos-receipt" id="thermal-receipt">
+                <div class="receipt-zig-top"></div>
+                <div class="receipt-body">
+                  <div class="receipt-brand">
+                    <h3>Narendra DAIRY POINT</h3>
+                    <p>MILK BILL</p>
+                    <p class="mono-sm">DATE: <strong id="rec-date">--</strong></p>
+                  </div>
+
+                  <div class="receipt-divider"></div>
+
+                  <div class="receipt-meta vlc-pos-meta">
+                    <div><span>S.C. :</span><strong id="rec-sc">101</strong></div>
+                    <div><span>S.N. :</span><strong id="rec-sn">—</strong></div>
+                  </div>
+
+                  <div class="receipt-divider"></div>
+
+                  <div class="vlc-pos-table-wrap">
+                    <table class="vlc-table vlc-pos-table">
+                      <thead>
+                        <tr>
+                          <th>DATE</th>
+                          <th>TIME</th>
+                          <th>KG-WT</th>
+                          <th>FAT%</th>
+                          <th>KG-FAT</th>
+                          <th>RATE</th>
+                          <th>VALUE(Rs.)</th>
+                        </tr>
+                      </thead>
+                      <tbody id="rec-items"></tbody>
+                      <tfoot id="rec-table-totals"></tfoot>
+                    </table>
+                  </div>
+
+                  <div class="receipt-divider"></div>
+
+                  <div class="receipt-totals">
+                    <div><span>PRODUCER'S VALUE (<span data-i18n="recSubTotal">आज की कुल राशि</span>)</span><span
+                        id="rec-subtotal">₹0.00</span></div>
+                    <div><span data-i18n="recPaidAdv">भुगतान / एडवांस</span><span id="rec-paid">-₹0.00</span></div>
+                    <div class="grand-total"><span>NET PAYABLE (<span data-i18n="recNetBal">कुल देय
+                          राशि</span>)</span><span id="rec-total">₹0.00</span></div>
+                  </div>
+
+                  <div class="receipt-stamp-wrap">
+                    <div class="receipt-stamp" id="receipt-stamp">भुगतान पूर्ण</div>
+                  </div>
+                </div>
+                <div class="receipt-zig-bottom"></div>
+              </div>
+
+              <div class="receipt-actions">
+                <button type="button" id="generate-bill-btn" class="btn btn-primary btn-lg ripple-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span data-i18n="saveBillBtn">सेव व बिल बनाएं</span>
+                </button>
+                <button type="button" id="print-bill-btn" class="btn btn-outline">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 6 2 18 2 18 9" />
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <rect x="6" y="14" width="12" height="8" />
+                  </svg>
+                  <span data-i18n="printPdfBtn">प्रिंट / PDF</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. ACCOUNTS VIEW ==================== -->
+        <section id="view-customers" class="view">
+          <div class="card sc-name-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="scNameTitle">S.C. कोड और नाम</h2>
+                <p class="card-sub" data-i18n="scNameSub">नया S.C. कोड नाम के साथ बनाएं, या कोड डालकर उसका नाम देखें</p>
+              </div>
+            </div>
+            <div class="sc-name-grid">
+              <form id="sc-create-form" class="sc-panel">
+                <h3 data-i18n="scCreateTitle">नया S.C. कोड बनाएं</h3>
+                <div class="form-group">
+                  <label for="sc-create-code">S.C. (Code)</label>
+                  <input type="text" id="sc-create-code" class="input-control" required placeholder="105"
+                    inputmode="numeric" />
+                </div>
+                <div class="form-group">
+                  <label for="sc-create-name" data-i18n="scNameLabel">नाम (S.N.)</label>
+                  <input type="text" id="sc-create-name" class="input-control" required
+                    data-i18n-placeholder="scNamePlaceholder" placeholder="जैसे राम सिंह / BARAULI" />
+                </div>
+                <button type="submit" class="btn btn-primary ripple-btn" data-i18n="scCreateBtn">कोड और नाम सेव
+                  करें</button>
+              </form>
+              <form id="sc-find-form" class="sc-panel">
+                <h3 data-i18n="scFindTitle">S.C. कोड से नाम खोजें</h3>
+                <div class="form-group">
+                  <label for="sc-find-code">S.C. (Code)</label>
+                  <input type="text" id="sc-find-code" class="input-control" placeholder="101" inputmode="numeric" />
+                </div>
+                <div id="sc-find-result" class="sc-lookup-result" data-i18n="scFindHint">कोड लिखें — नाम यहीं दिखेगा
+                </div>
+              </form>
+            </div>
+            <div class="table-wrap sc-dir-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>S.C.</th>
+                    <th data-i18n="scNameLabel">नाम (S.N.)</th>
+                    <th data-i18n="thAction">कार्रवाई</th>
+                  </tr>
+                </thead>
+                <tbody id="sc-directory-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="text" id="customer-search" data-i18n-placeholder="searchPlaceholder"
+                placeholder="नाम, मोबाइल नंबर या गांव से खोजें..." />
+            </div>
+            <div class="filter-pills" id="customer-filter-pills">
+              <button class="filter-pill active" data-filter="all" data-i18n="filterAll">सभी खाते</button>
+              <button class="filter-pill" data-filter="due" data-i18n="filterDue">बकाया</button>
+              <button class="filter-pill" data-filter="settled" data-i18n="filterSettled">साफ / एडवांस</button>
+            </div>
+            <button class="btn btn-primary ripple-btn" id="open-add-customer-btn" data-i18n="addAccountBtn">+ नया निजी
+              खाता</button>
+          </div>
+
+          <div class="customers-grid" id="customers-grid"></div>
+        </section>
+
+        <!-- ==================== 4. FAT & SNF RATE CHART VIEW ==================== -->
+        <section id="view-collection" class="view">
+          <div class="collection-top-grid">
+            <div class="card rate-calc-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="calcTitle">फैट + SNF लाइव रेट कैलकुलेटर</h2>
+                  <p class="card-sub" data-i18n="calcSub">गाय या भैंस के दूध का फैट % और SNF % स्लाइड करके सही दर जानें
+                  </p>
+                </div>
+              </div>
+
+              <div class="calc-gauge-wrap">
+                <div class="radial-gauge" id="fat-radial-gauge">
+                  <svg viewBox="0 0 160 160">
+                    <circle class="gauge-bg" cx="80" cy="80" r="66" />
+                    <circle class="gauge-progress" id="gauge-progress-arc" cx="80" cy="80" r="66" />
+                  </svg>
+                  <div class="gauge-center">
+                    <span class="gauge-price" id="calc-rate-output">₹46.20</span>
+                    <span class="gauge-unit" data-i18n="perUnitLabel">प्रति KG / लीटर</span>
+                  </div>
+                </div>
+
+                <div class="calc-sliders">
+                  <div class="slider-block">
+                    <div class="label-row">
+                      <span data-i18n="milkTypeSimple">दूध का प्रकार</span>
+                      <div class="segmented-control" id="calc-type-toggle">
+                        <button class="seg-btn active" data-type="cow" data-i18n="cowShort">गाय</button>
+                        <button class="seg-btn" data-type="buffalo" data-i18n="buffaloShort">भैंस</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="slider-block">
+                    <div class="label-row">
+                      <label for="calc-fat-input" data-i18n="fatPctLabel">फैट प्रतिशत (Fat %)</label>
+                      <div class="num-unit-box compact">
+                        <input type="number" id="calc-fat-input" min="1.0" max="15.0" step="0.1" value="4.5"
+                          class="input-control" />
+                        <span>%</span>
+                      </div>
+                    </div>
+                    <input type="range" id="calc-fat" min="3.0" max="9.5" step="0.1" value="4.5" class="range-slider" />
+                  </div>
+
+                  <div class="slider-block">
+                    <div class="label-row">
+                      <label for="calc-snf-input" data-i18n="snfPctLabel">SNF प्रतिशत</label>
+                      <div class="num-unit-box compact">
+                        <input type="number" id="calc-snf-input" min="5.0" max="15.0" step="0.1" value="8.5"
+                          class="input-control" />
+                        <span>%</span>
+                      </div>
+                    </div>
+                    <input type="range" id="calc-snf" min="7.5" max="9.8" step="0.1" value="8.5" class="range-slider" />
+                  </div>
+
+                  <div class="slider-block">
+                    <div class="label-row">
+                      <label for="calc-litres" data-i18n="batchQtyLabel">दूध की मात्रा (KG / लीटर)</label>
+                      <strong id="calc-litres-val">25 KG</strong>
+                    </div>
+                    <input type="range" id="calc-litres" min="5" max="200" step="5" value="25" class="range-slider" />
+                  </div>
+
+                  <div class="batch-payout-banner">
+                    <span data-i18n="estimatedPayout">कुल देय राशि:</span>
+                    <strong id="calc-batch-payout">₹1,155.00</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="matrixTitle">मानक फैट / SNF रेट तालिका (₹ प्रति KG)</h2>
+                  <p class="card-sub" data-i18n="matrixSub">फैट और SNF के अनुसार स्वचालित मूल्य सूची</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="matrix-table" id="rate-matrix-table"></table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="qualityLogTitle">आज का गुणवत्ता परीक्षण (Fat / SNF) लॉग</h2>
+                <p class="card-sub" data-i18n="qualityLogSub">सुबह और शाम के दूध का क्वालिटी रिकॉर्ड</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="add-collection-entry-btn" data-i18n="addSampleBtn">+ सैंपल
+                जोड़ें</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="thBoothSample">निजी बूथ / सैंपल</th>
+                    <th data-i18n="thMilkKind">दूध प्रकार</th>
+                    <th data-i18n="thFatSnf">फैट / SNF</th>
+                    <th data-i18n="thQty">मात्रा</th>
+                    <th data-i18n="thRate">दर (₹/KG)</th>
+                    <th data-i18n="thTotal">कुल राशि</th>
+                  </tr>
+                </thead>
+                <tbody id="collection-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. REPORTS & BILL PDF VIEW ==================== -->
+        <section id="view-reports" class="view">
+          <div class="toolbar-row" style="margin-bottom:18px;">
+            <div class="filter-pills" id="report-period-pills">
+              <button class="filter-pill active" data-period="daily" data-i18n="periodDaily">दैनिक रिपोर्ट</button>
+              <button class="filter-pill" data-period="weekly" data-i18n="periodWeekly">साप्ताहिक रिपोर्ट</button>
+              <button class="filter-pill" data-period="monthly" data-i18n="periodMonthly">मासिक रिपोर्ट</button>
+            </div>
+            <button class="btn btn-outline ripple-btn" id="print-report-pdf-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              <span data-i18n="printReportBtn">रिपोर्ट प्रिंट / PDF सेव करें</span>
+            </button>
+          </div>
+
+          <div class="reports-top-grid">
+            <div class="card donut-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="report-donut-title">दैनिक खरीद बनाम बिक्री विवरण</h2>
+                  <p class="card-sub" id="report-donut-sub">गाय व भैंस दूध और खाता अनुसार सारांश</p>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div class="donut-wrap">
+                  <svg viewBox="0 0 180 180" class="donut-svg" id="product-donut-svg"></svg>
+                  <div class="donut-center">
+                    <strong id="donut-total-rev">₹0</strong>
+                    <span data-i18n="totalTransLabel">कुल लेन-देन</span>
+                  </div>
+                </div>
+                <div class="donut-legend" id="donut-legend"></div>
+              </div>
+            </div>
+
+            <div class="card summary-metrics-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="report-snapshot-title">दैनिक सारांश एवं भुगतान स्थिति</h2>
+                  <p class="card-sub" id="report-snapshot-sub">दूध मात्रा, कुल बिल और शेष बकाया की स्थिति</p>
+                </div>
+              </div>
+              <div class="progress-metrics-list" id="reports-metrics-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="allBillsTitle">सभी दूध एंट्री व पक्के बिल (PDF प्रीव्यू)</h2>
+                <p class="card-sub" data-i18n="allBillsSub">किसी भी बिल का प्रिंट व PDF निकालने के लिए "बिल / PDF" पर
+                  क्लिक करें</p>
+              </div>
+              <div class="filter-pills" id="invoice-filter-pills">
+                <button class="filter-pill active" data-status="all" data-i18n="statusAll">सभी</button>
+                <button class="filter-pill" data-status="paid" data-i18n="statusPaid">भुगतान पूर्ण</button>
+                <button class="filter-pill" data-status="credit" data-i18n="statusDue">बकाया / उधार</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="thBillNo">बिल नं.</th>
+                    <th data-i18n="thDateShift">तारीख व शिफ्ट</th>
+                    <th data-i18n="thAccount">खाता (प्रकार)</th>
+                    <th data-i18n="thDesc">विवरण (फैट/SNF)</th>
+                    <th data-i18n="thTotal">कुल राशि</th>
+                    <th data-i18n="thStatus">स्थिति</th>
+                    <th data-i18n="thAction">कार्रवाई</th>
+                  </tr>
+                </thead>
+                <tbody id="all-invoices-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. VLC MILK BILL FORMAT VIEW ==================== -->
+        <section id="view-vlc" class="view">
+          <div class="vlc-layout">
+            <!-- Left Controls: 7-Step Progressive VLC Wizard -->
+            <div class="card vlc-controls-card">
+              <div class="card-header vlc-card-head">
+                <div>
+                  <h2 class="card-title" data-i18n="vlcControlsTitle">VLC मिल्क बिल (स्टेप-बाय-स्टेप)</h2>
+                  <p class="card-sub" data-i18n="vlcControlsSub">Enter दबाते जाएं और अगला स्टेप खोलें — टेबल की किसी भी
+                    लाइन पर क्लिक करके एडिट करें</p>
+                </div>
+                <div class="vlc-header-actions">
+                  <span class="autosave-pill" id="vlc-autosave-pill" data-i18n="autoSavedReady">✓ ऑटो सेव चालू</span>
+                  <button type="button" id="vlc-expand-toggle" class="btn btn-outline btn-sm"
+                    data-i18n="showAllSteps">सभी स्टेप खोलें</button>
+                  <button type="button" id="vlc-new-bill-btn" class="btn btn-secondary btn-sm ripple-btn"
+                    data-i18n="vlcNewBillBtn">+ नई VLC</button>
+                  <button type="button" id="vlc-load-sample-btn" class="btn btn-outline btn-sm"
+                    data-i18n="vlcSampleBtn">सैंपल बिल</button>
+                  <button type="button" id="vlc-print-btn" class="btn btn-primary btn-sm ripple-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 6 2 18 2 18 9" />
+                      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                      <rect x="6" y="14" width="12" height="8" />
+                    </svg>
+                    <span>Print / PDF</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Editing Indicator Banner -->
+              <div class="vlc-edit-banner" id="vlc-edit-banner" hidden>
+                <span id="vlc-edit-banner-text">✎ एडिट हो रही है</span>
+                <button type="button" id="vlc-cancel-edit-btn" class="text-btn danger" data-i18n="cancelBtn">रद्द
+                  करें</button>
+              </div>
+
+              <!-- 7-Step Progress Bar -->
+              <div class="wizard-stepper vlc-wizard-stepper" id="vlc-wizard-stepper" role="tablist"
+                aria-label="VLC Steps">
+                <button type="button" class="wiz-pill active" data-vlc-step-jump="1"><span>1</span> Rate</button>
+                <button type="button" class="wiz-pill" data-vlc-step-jump="2"><span>2</span> S.C.</button>
+                <button type="button" class="wiz-pill" data-vlc-step-jump="3"><span>3</span> Date</button>
+                <button type="button" class="wiz-pill" data-vlc-step-jump="4"><span>4</span> WT</button>
+                <button type="button" class="wiz-pill" data-vlc-step-jump="5"><span>5</span> Fat</button>
+                <button type="button" class="wiz-pill" data-vlc-step-jump="6"><span>6</span> SNF</button>
+                <button type="button" class="wiz-pill" data-vlc-step-jump="7"><span>7</span> Save</button>
+              </div>
+
+              <!-- Step-by-Step Progressive Cards (div container avoids implicit form submit on Enter) -->
+              <div id="vlc-add-row-form">
+                <div class="wizard-steps" id="vlc-wizard-steps">
+                  <!-- STEP 1: FIXED RATE ONE TIME -->
+                  <div class="wizard-step active" data-vlc-step="1">
+                    <div class="wizard-step-head" data-vlc-step-jump="1">
+                      <span class="step-badge">1</span>
+                      <strong data-i18n="vlcStep1Title">रेट फिक्स करें (एक बार / Fixed Rate ₹)</strong>
+                      <span class="step-summary" id="vlc-sum-1">₹60.00</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <label for="vlc-row-rate">RATE (₹)</label>
+                      <div class="step-inline-row">
+                        <div class="num-unit-box" style="flex:1;">
+                          <input type="number" id="vlc-row-rate" class="input-control vlc-enter-input" data-vlc-from="1"
+                            data-vlc-next="2" value="60.00" step="0.01" min="1" required />
+                          <span>₹</span>
+                        </div>
+                        <button type="button" class="btn btn-primary vlc-next-btn ripple-btn" data-vlc-from="1"
+                          data-vlc-next="2" data-i18n="nextStepBtn">Enter / आगे →</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STEP 2: S.C., S.N. & BILL DATE -->
+                  <div class="wizard-step locked" data-vlc-step="2">
+                    <div class="wizard-step-head" data-vlc-step-jump="2">
+                      <span class="step-badge">2</span>
+                      <strong data-i18n="vlcStep2Title">S.C., S.N. और बिल तारीख</strong>
+                      <span class="step-summary" id="vlc-sum-2">101 · BARAULI</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <div class="form-row-2">
+                        <div class="form-group">
+                          <label for="vlc-sc">S.C. (Code)</label>
+                          <input type="text" id="vlc-sc" class="input-control vlc-focus-next" data-vlc-focus="vlc-sn"
+                            value="101" placeholder="101" />
+                          <p id="vlc-sc-lookup" class="sc-inline-hint"></p>
+                        </div>
+                        <div class="form-group">
+                          <label for="vlc-sn">S.N. (Name)</label>
+                          <input type="text" id="vlc-sn" class="input-control vlc-focus-next" data-vlc-focus="vlc-date"
+                            value="BARAULI" placeholder="Center" />
+                        </div>
+                      </div>
+                      <label for="vlc-date">BILL DATE</label>
+                      <div class="step-inline-row">
+                        <input type="text" id="vlc-date" class="input-control vlc-enter-input" data-vlc-from="2"
+                          data-vlc-next="3" value="30/11/2026" style="flex:1;" />
+                        <button type="button" class="btn btn-primary vlc-next-btn ripple-btn" data-vlc-from="2"
+                          data-vlc-next="3" data-i18n="nextStepBtn">Enter / आगे →</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STEP 3: ENTRY DATE & TIME (M/E) -->
+                  <div class="wizard-step locked" data-vlc-step="3">
+                    <div class="wizard-step-head" data-vlc-step-jump="3">
+                      <span class="step-badge">3</span>
+                      <strong data-i18n="vlcStep3Title">तारीख और शिफ्ट (M/E)</strong>
+                      <span class="step-summary" id="vlc-sum-3">01/11/2026 · M</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <div class="form-row-2">
+                        <div class="form-group">
+                          <label for="vlc-row-date">DATE</label>
+                          <input type="text" id="vlc-row-date" class="input-control vlc-focus-next"
+                            data-vlc-focus="vlc-row-time" value="01/11/2026" required />
+                        </div>
+                        <div class="form-group">
+                          <label for="vlc-row-time">TIME (M/E)</label>
+                          <select id="vlc-row-time" class="input-control vlc-enter-input" data-vlc-from="3"
+                            data-vlc-next="4">
+                            <option value="M">M (Morning)</option>
+                            <option value="E">E (Evening)</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="step-end-action">
+                        <button type="button" class="btn btn-primary vlc-next-btn ripple-btn" data-vlc-from="3"
+                          data-vlc-next="4" data-i18n="nextStepBtn">Enter / आगे →</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STEP 4: KG-WT -->
+                  <div class="wizard-step locked" data-vlc-step="4">
+                    <div class="wizard-step-head" data-vlc-step-jump="4">
+                      <span class="step-badge">4</span>
+                      <strong data-i18n="vlcStep4Title">दूध वजन (KG-WT)</strong>
+                      <span class="step-summary" id="vlc-sum-4">75.00 KG</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <label for="vlc-row-wt">KG-WT</label>
+                      <div class="step-inline-row">
+                        <div class="num-unit-box" style="flex:1;">
+                          <input type="number" id="vlc-row-wt" class="input-control vlc-enter-input" data-vlc-from="4"
+                            data-vlc-next="5" value="75.00" step="0.01" min="0.1" required />
+                          <span>KG</span>
+                        </div>
+                        <button type="button" class="btn btn-primary vlc-next-btn ripple-btn" data-vlc-from="4"
+                          data-vlc-next="5" data-i18n="nextStepBtn">Enter / आगे →</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STEP 5: FAT % -->
+                  <div class="wizard-step locked" data-vlc-step="5">
+                    <div class="wizard-step-head" data-vlc-step-jump="5">
+                      <span class="step-badge">5</span>
+                      <strong data-i18n="vlcStep5Title">फैट (FAT %)</strong>
+                      <span class="step-summary" id="vlc-sum-5">5.20%</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <label for="vlc-row-fat">FAT %</label>
+                      <div class="step-inline-row">
+                        <div class="num-unit-box" style="flex:1;">
+                          <input type="number" id="vlc-row-fat" class="input-control vlc-enter-input" data-vlc-from="5"
+                            data-vlc-next="6" value="5.20" step="0.1" min="1" required />
+                          <span>%</span>
+                        </div>
+                        <button type="button" class="btn btn-primary vlc-next-btn ripple-btn" data-vlc-from="5"
+                          data-vlc-next="6" data-i18n="nextStepBtn">Enter / आगे →</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STEP 6: SNF % -->
+                  <div class="wizard-step locked" data-vlc-step="6">
+                    <div class="wizard-step-head" data-vlc-step-jump="6">
+                      <span class="step-badge">6</span>
+                      <strong data-i18n="vlcStep6Title">SNF (%)</strong>
+                      <span class="step-summary" id="vlc-sum-6">8.70%</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <label for="vlc-row-snf">SNF %</label>
+                      <div class="step-inline-row">
+                        <div class="num-unit-box" style="flex:1;">
+                          <input type="number" id="vlc-row-snf" class="input-control vlc-enter-input" data-vlc-from="6"
+                            data-vlc-next="7" value="8.70" step="0.1" min="1" required />
+                          <span>%</span>
+                        </div>
+                        <button type="button" class="btn btn-primary vlc-next-btn ripple-btn" data-vlc-from="6"
+                          data-vlc-next="7" data-i18n="nextStepBtn">Enter / आगे →</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STEP 7: ADD / UPDATE & AUTO-SAVE -->
+                  <div class="wizard-step locked" data-vlc-step="7">
+                    <div class="wizard-step-head" data-vlc-step-jump="7">
+                      <span class="step-badge">7</span>
+                      <strong data-i18n="vlcStep7Title">बिल में जोड़ें / एडिट सेव करें</strong>
+                      <span class="step-summary" id="vlc-sum-7">₹0.00</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <div class="pos-add-row">
+                        <div class="line-preview">
+                          <span id="vlc-calc-meta">KG-FAT: 0.00 · KG-SNF: 0.00</span>
+                          <strong id="vlc-line-preview">₹0.00</strong>
+                        </div>
+                        <button type="button" id="vlc-submit-row-btn" class="btn btn-secondary ripple-btn"
+                          data-i18n="vlcAddRowBtn">+ VLC बिल में जोड़ें (Enter)</button>
+                      </div>
+                      <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+                        <button type="button" id="vlc-sync-btn" class="btn btn-outline btn-sm"
+                          data-i18n="vlcSyncBtn">दैनिक एंट्री सिंक करें</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Authentic Dot-Matrix VLC MILK BILL Sheet -->
+            <div class="vlc-paper-wrap">
+              <div class="vlc-paper" id="vlc-bill-paper">
+                <div class="vlc-perf vlc-perf-left" aria-hidden="true"></div>
+                <div class="vlc-perf vlc-perf-right" aria-hidden="true"></div>
+                <div class="vlc-sheet" id="vlc-sheet-content"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 7. VLC PRO DATA BILL VIEW (95/5 FORMULA) ==================== -->
+        <section id="view-vlc-pro" class="view">
+          <div class="vlc-layout vlc-pro-layout">
+            <!-- Left Controls: 7-Step Progressive VLC Pro Data Wizard -->
+            <div class="card vlc-controls-card vlc-pro-controls-card">
+              <div class="card-header vlc-card-head">
+                <div>
+                  <h2 class="card-title" data-i18n="vlcProControlsTitle">VLC Pro Data बिल (स्टेप-बाय-स्टेप)</h2>
+                  <p class="card-sub" data-i18n="vlcProControlsSub">95% FAT / 5% SNF (6.5 / 9.0) — Exact KG-FAT &amp; KG-SNF Rate के साथ ऑटो गणना</p>
+                </div>
+                <div class="vlc-header-actions">
+                  <span class="autosave-pill" id="vlc-pro-autosave-pill" data-i18n="autoSavedReady">✓ ऑटो सेव चालू</span>
+                  <button type="button" id="vlc-pro-expand-toggle" class="btn btn-outline btn-sm"
+                    data-i18n="showAllSteps">सभी स्टेप खोलें</button>
+                  <button type="button" id="vlc-pro-new-bill-btn" class="btn btn-prodata btn-sm ripple-btn"
+                    data-i18n="vlcProNewBillBtn">+ नई ProData</button>
+                  <button type="button" id="vlc-pro-load-sample-btn" class="btn btn-outline btn-sm"
+                    data-i18n="vlcSampleBtn">सैंपल बिल</button>
+                  <button type="button" id="vlc-pro-print-btn" class="btn btn-primary btn-sm ripple-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 6 2 18 2 18 9" />
+                      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                      <rect x="6" y="14" width="12" height="8" />
+                    </svg>
+                    <span>Print / PDF</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Formula Readout Bar -->
+              <div class="vlc-pro-formula-bar" id="vlc-pro-formula-bar">
+                <span class="formula-tag" id="vlc-pro-formula-tag">95% FAT / 5% SNF · Std 6.5 / 9.0</span>
+                <span class="formula-rates" id="vlc-pro-formula-rates">KG-FAT: ₹920.77 · KG-SNF: ₹35.00</span>
+              </div>
+
+              <!-- Editing Indicator Banner -->
+              <div class="vlc-edit-banner" id="vlc-pro-edit-banner" hidden>
+                <span id="vlc-pro-edit-banner-text">✎ एडिट हो रही है</span>
+                <button type="button" id="vlc-pro-cancel-edit-btn" class="text-btn danger" data-i18n="cancelBtn">रद्द
+                  करें</button>
+              </div>
+
+              <!-- 7-Step Progress Bar -->
+              <div class="wizard-stepper vlc-wizard-stepper" id="vlc-pro-wizard-stepper" role="tablist"
+                aria-label="VLC Pro Data Steps">
+                <button type="button" class="wiz-pill active" data-vlc-pro-step-jump="1"><span>1</span> Rate</button>
+                <button type="button" class="wiz-pill" data-vlc-pro-step-jump="2"><span>2</span> S.C.</button>
+                <button type="button" class="wiz-pill" data-vlc-pro-step-jump="3"><span>3</span> Date</button>
+                <button type="button" class="wiz-pill" data-vlc-pro-step-jump="4"><span>4</span> WT/CLR</button>
+                <button type="button" class="wiz-pill" data-vlc-pro-step-jump="5"><span>5</span> Fat</button>
+                <button type="button" class="wiz-pill" data-vlc-pro-step-jump="6"><span>6</span> SNF</button>
+                <button type="button" class="wiz-pill" data-vlc-pro-step-jump="7"><span>7</span> Save</button>
+              </div>
+
+              <!-- Step-by-Step Progressive Cards -->
+              <div id="vlc-pro-add-row-form">
+                <div class="wizard-steps" id="vlc-pro-wizard-steps">
+                  <!-- STEP 1: FIXED RATE -->
+                  <div class="wizard-step active" data-vlc-pro-step="1">
+                    <div class="wizard-step-head" data-vlc-pro-step-jump="1">
+                      <span class="step-badge">1</span>
+                      <strong data-i18n="vlcStep1Title">रेट फिक्स करें (एक बार / Fixed Rate ₹)</strong>
+                      <span class="step-summary" id="vlc-pro-sum-1">₹63.00</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <label for="vlc-pro-row-rate">RATE (₹ — 6.5% FAT / 9.0% SNF)</label>
+                      <div class="step-inline-row">
+                        <div class="num-unit-box" style="flex:1;">
+                          <input type="number" id="vlc-pro-row-rate" class="input-control vlc-pro-enter-input"
+                            data-vlc-pro-from="1" data-vlc-pro-next="2" value="63.00" step="0.01" min="1" required />
+                          <span>₹</span>
+                        </div>
+                        <button type="button" class="btn btn-primary vlc-pro-next-btn ripple-btn" data-vlc-pro-from="1"
+                          data-vlc-pro-next="2" data-i18n="nextStepBtn">Enter / आगे →</button>
+                      </div>
+                      <div style="margin-top:8px;">
+                        <button type="button" id="vlc-pro-apply-rate-btn" class="text-btn"
+                          data-i18n="vlcProApplyRateBtn">सभी लाइन पर यह रेट लागू करें</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STEP 2: S.C., S.N. & BILL DATE -->
+                  <div class="wizard-step locked" data-vlc-pro-step="2">
+                    <div class="wizard-step-head" data-vlc-pro-step-jump="2">
+                      <span class="step-badge">2</span>
+                      <strong data-i18n="vlcStep2Title">S.C., S.N. और बिल तारीख</strong>
+                      <span class="step-summary" id="vlc-pro-sum-2">112 · VISHESH</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <div class="form-row-2">
+                        <div class="form-group">
+                          <label for="vlc-pro-sc">S.C. (Code)</label>
+                          <input type="text" id="vlc-pro-sc" class="input-control vlc-pro-focus-next"
+                            data-vlc-pro-focus="vlc-pro-sn" value="112" placeholder="112" />
+                          <p id="vlc-pro-sc-lookup" class="sc-inline-hint"></p>
+                        </div>
+                        <div class="form-group">
+                          <label for="vlc-pro-sn">S.N. (Name)</label>
+                          <input type="text" id="vlc-pro-sn" class="input-control vlc-pro-focus-next"
+                            data-vlc-pro-focus="vlc-pro-date" value="VISHESH" placeholder="VISHESH" />
+                        </div>
+                      </div>
+                      <label for="vlc-pro-date">BILL DATE</label>
+                      <div class="step-inline-row">
+                        <input type="text" id="vlc-pro-date" class="input-control vlc-pro-enter-input"
+                          data-vlc-pro-from="2" data-vlc-pro-next="3" value="20/12/2026" style="flex:1;" />
+                        <button type="button" class="btn btn-primary vlc-pro-next-btn ripple-btn" data-vlc-pro-from="2"
+                          data-vlc-pro-next="3" data-i18n="nextStepBtn">Enter / आगे →</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STEP 3: ENTRY DATE & TIME (M/E) -->
+                  <div class="wizard-step locked" data-vlc-pro-step="3">
+                    <div class="wizard-step-head" data-vlc-pro-step-jump="3">
+                      <span class="step-badge">3</span>
+                      <strong data-i18n="vlcStep3Title">तारीख और शिफ्ट (M/E)</strong>
+                      <span class="step-summary" id="vlc-pro-sum-3">20/12/2026 · E</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <div class="form-row-2">
+                        <div class="form-group">
+                          <label for="vlc-pro-row-date">DATE</label>
+                          <input type="text" id="vlc-pro-row-date" class="input-control vlc-pro-focus-next"
+                            data-vlc-pro-focus="vlc-pro-row-time" value="20/12/2026" required />
+                        </div>
+                        <div class="form-group">
+                          <label for="vlc-pro-row-time">TIME (M/E)</label>
+                          <select id="vlc-pro-row-time" class="input-control vlc-pro-enter-input" data-vlc-pro-from="3"
+                            data-vlc-pro-next="4">
+                            <option value="M">M (Morning)</option>
+                            <option value="E">E (Evening)</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="step-end-action">
+                        <button type="button" class="btn btn-primary vlc-pro-next-btn ripple-btn" data-vlc-pro-from="3"
+                          data-vlc-pro-next="4" data-i18n="nextStepBtn">Enter / आगे →</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STEP 4: KG-WT & CLR -->
+                  <div class="wizard-step locked" data-vlc-pro-step="4">
+                    <div class="wizard-step-head" data-vlc-pro-step-jump="4">
+                      <span class="step-badge">4</span>
+                      <strong data-i18n="vlcStep4Title">दूध वजन (KG-WT)</strong>
+                      <span class="step-summary" id="vlc-pro-sum-4">40.00 KG · CLR 0.0</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <div class="form-row-2">
+                        <div class="form-group" style="margin-bottom:0;">
+                          <label for="vlc-pro-row-wt">KG-WT</label>
+                          <div class="num-unit-box">
+                            <input type="number" id="vlc-pro-row-wt" class="input-control vlc-pro-enter-input"
+                              data-vlc-pro-from="4" data-vlc-pro-next="5" value="40.00" step="0.01" min="0.1" required />
+                            <span>KG</span>
+                          </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                          <label for="vlc-pro-row-clr">CLR</label>
+                          <input type="number" id="vlc-pro-row-clr" class="input-control vlc-pro-enter-input"
+                            data-vlc-pro-from="4" data-vlc-pro-next="5" value="0.0" step="0.1" min="0" />
+                        </div>
+                      </div>
+                      <div class="step-end-action">
+                        <button type="button" class="btn btn-primary vlc-pro-next-btn ripple-btn" data-vlc-pro-from="4"
+                          data-vlc-pro-next="5" data-i18n="nextStepBtn">Enter / आगे →</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STEP 5: FAT % -->
+                  <div class="wizard-step locked" data-vlc-pro-step="5">
+                    <div class="wizard-step-head" data-vlc-pro-step-jump="5">
+                      <span class="step-badge">5</span>
+                      <strong data-i18n="vlcStep5Title">फैट (FAT %)</strong>
+                      <span class="step-summary" id="vlc-pro-sum-5">8.00%</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <label for="vlc-pro-row-fat">FAT %</label>
+                      <div class="step-inline-row">
+                        <div class="num-unit-box" style="flex:1;">
+                          <input type="number" id="vlc-pro-row-fat" class="input-control vlc-pro-enter-input"
+                            data-vlc-pro-from="5" data-vlc-pro-next="6" value="8.00" step="0.1" min="0.1" required />
+                          <span>%</span>
+                        </div>
+                        <button type="button" class="btn btn-primary vlc-pro-next-btn ripple-btn" data-vlc-pro-from="5"
+                          data-vlc-pro-next="6" data-i18n="nextStepBtn">Enter / आगे →</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STEP 6: SNF % -->
+                  <div class="wizard-step locked" data-vlc-pro-step="6">
+                    <div class="wizard-step-head" data-vlc-pro-step-jump="6">
+                      <span class="step-badge">6</span>
+                      <strong data-i18n="vlcStep6Title">SNF (%)</strong>
+                      <span class="step-summary" id="vlc-pro-sum-6">9.00%</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <label for="vlc-pro-row-snf">SNF %</label>
+                      <div class="step-inline-row">
+                        <div class="num-unit-box" style="flex:1;">
+                          <input type="number" id="vlc-pro-row-snf" class="input-control vlc-pro-enter-input"
+                            data-vlc-pro-from="6" data-vlc-pro-next="7" value="9.00" step="0.1" min="0.1" required />
+                          <span>%</span>
+                        </div>
+                        <button type="button" class="btn btn-primary vlc-pro-next-btn ripple-btn" data-vlc-pro-from="6"
+                          data-vlc-pro-next="7" data-i18n="nextStepBtn">Enter / आगे →</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STEP 7: ADD / UPDATE & AUTO-SAVE -->
+                  <div class="wizard-step locked" data-vlc-pro-step="7">
+                    <div class="wizard-step-head" data-vlc-pro-step-jump="7">
+                      <span class="step-badge">7</span>
+                      <strong data-i18n="vlcStep7Title">बिल में जोड़ें / एडिट सेव करें</strong>
+                      <span class="step-summary" id="vlc-pro-sum-7">₹3,072.46</span>
+                    </div>
+                    <div class="wizard-step-body">
+                      <div class="pos-add-row">
+                        <div class="line-preview">
+                          <span id="vlc-pro-calc-meta">KG-FAT: 3.20 · KG-SNF: 3.60 · Eff: ₹76.81/KG</span>
+                          <strong id="vlc-pro-line-preview">₹3,072.46</strong>
+                        </div>
+                        <button type="button" id="vlc-pro-submit-row-btn" class="btn btn-secondary ripple-btn"
+                          data-i18n="vlcProAddRowBtn">+ Pro Data बिल में जोड़ें (Enter)</button>
+                      </div>
+                      <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+                        <button type="button" id="vlc-pro-sync-btn" class="btn btn-outline btn-sm"
+                          data-i18n="vlcSyncBtn">दैनिक एंट्री सिंक करें</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Collapsible Pro Data Extra Fields & Formula Config -->
+              <details class="vlc-pro-settings">
+                <summary data-i18n="vlcProSettingsTitle">Pro Data सेटिंग्स: H.L. Dist, Earnings, Bank Deduction व Formula (95/5)</summary>
+                <div class="vlc-pro-settings-body">
+                  <div class="vlc-section-divider" style="margin-top:2px;border-top:none;padding-top:0;">Header Metadata</div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="vlc-pro-hl-dist">H.L. DIST. (KM)</label>
+                      <input type="number" id="vlc-pro-hl-dist" class="input-control" value="0.00" step="0.01" min="0" />
+                    </div>
+                    <div class="form-group">
+                      <label for="vlc-pro-rt-code">RT - CODE</label>
+                      <input type="text" id="vlc-pro-rt-code" class="input-control" value="" placeholder="Route Code" />
+                    </div>
+                  </div>
+
+                  <div class="vlc-section-divider">Earnings &amp; Bank Deduction</div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="vlc-pro-head-load">HEAD-LOAD (₹)</label>
+                      <input type="number" id="vlc-pro-head-load" class="input-control" value="0.00" step="0.01" min="0" />
+                    </div>
+                    <div class="form-group">
+                      <label for="vlc-pro-society-val">SOCIETY VALUE (₹)</label>
+                      <input type="number" id="vlc-pro-society-val" class="input-control" value="0.00" step="0.01" min="0" />
+                    </div>
+                    <div class="form-group">
+                      <label for="vlc-pro-incentive-val">INCENTIVE VALUE (₹)</label>
+                      <input type="number" id="vlc-pro-incentive-val" class="input-control" value="0.00" step="0.01" min="0" />
+                    </div>
+                  </div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="vlc-pro-bank-mode">BANK DEDUCTION MODE</label>
+                      <select id="vlc-pro-bank-mode" class="input-control">
+                        <option value="pct">% of Total (0.1% default)</option>
+                        <option value="flat">Fixed Amount (₹)</option>
+                      </select>
+                    </div>
+                    <div class="form-group" id="vlc-pro-bank-pct-wrap">
+                      <label for="vlc-pro-bank-pct">BANK DED. (%)</label>
+                      <input type="number" id="vlc-pro-bank-pct" class="input-control" value="0.1" step="0.01" min="0" />
+                    </div>
+                    <div class="form-group" id="vlc-pro-bank-flat-wrap" hidden>
+                      <label for="vlc-pro-bank-flat">BANK DED. (₹)</label>
+                      <input type="number" id="vlc-pro-bank-flat" class="input-control" value="0.00" step="0.01" min="0" />
+                    </div>
+                  </div>
+
+                  <div class="vlc-section-divider">Pro Data Formula (Default: 95% FAT / 5% SNF @ 6.5 / 9.0)</div>
+                  <div class="form-row-4">
+                    <div class="form-group">
+                      <label for="vlc-pro-fat-ratio">FAT %</label>
+                      <input type="number" id="vlc-pro-fat-ratio" class="input-control" value="95" step="1" min="0" max="100" />
+                    </div>
+                    <div class="form-group">
+                      <label for="vlc-pro-snf-ratio">SNF %</label>
+                      <input type="number" id="vlc-pro-snf-ratio" class="input-control" value="5" step="1" min="0" max="100" />
+                    </div>
+                    <div class="form-group">
+                      <label for="vlc-pro-std-fat">STD FAT</label>
+                      <input type="number" id="vlc-pro-std-fat" class="input-control" value="6.5" step="0.1" min="1" />
+                    </div>
+                    <div class="form-group">
+                      <label for="vlc-pro-std-snf">STD SNF</label>
+                      <input type="number" id="vlc-pro-std-snf" class="input-control" value="9.0" step="0.1" min="1" />
+                    </div>
+                  </div>
+                  <div style="display:flex;justify-content:flex-end;">
+                    <button type="button" id="vlc-pro-reset-formula-btn" class="btn btn-outline btn-sm">Reset 95/5 (6.5 / 9.0)</button>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <!-- Right: Authentic Dot-Matrix VLC PRO DATA MILK BILL Sheet -->
+            <div class="vlc-paper-wrap">
+              <div class="vlc-paper vlc-pro-paper" id="vlc-pro-bill-paper">
+                <div class="vlc-perf vlc-perf-left" aria-hidden="true"></div>
+                <div class="vlc-perf vlc-perf-right" aria-hidden="true"></div>
+                <div class="vlc-sheet" id="vlc-pro-sheet-content"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Private Account Modal -->
+  <div id="customer-modal" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 data-i18n="modalAddTitle">नया निजी खाता जोड़ें (Private Account)</h3>
+        <button class="icon-btn close-modal" data-close="customer-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="add-customer-form" class="modal-form">
+        <div class="form-group">
+          <label for="cust-name" data-i18n="fullNameLabel">निजी खाता नाम</label>
+          <input type="text" id="cust-name" class="input-control" required placeholder="Private Booth / निजी खाता" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="cust-phone" data-i18n="phoneLabel">मोबाइल नंबर</label>
+            <input type="tel" id="cust-phone" class="input-control" required placeholder="98765 43210" />
+          </div>
+          <div class="form-group">
+            <label for="cust-route" data-i18n="routeLabel">गांव / रूट / पता</label>
+            <input type="text" id="cust-route" class="input-control" required placeholder="Sector 14 / बूथ 2" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="cust-milk-pref" data-i18n="milkTypeSimple">दूध प्रकार</label>
+            <select id="cust-milk-pref" class="input-control">
+              <option value="cow" data-i18n="cowMilk">गाय का दूध</option>
+              <option value="buffalo" data-i18n="buffaloMilk">भैंस का दूध</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cust-opening-bal" data-i18n="openingBalLabel">पिछला बकाया / एडवांस (₹)</label>
+            <input type="number" id="cust-opening-bal" class="input-control" value="0" step="1" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline close-modal" data-close="customer-modal"
+            data-i18n="cancelBtn">रद्द करें</button>
+          <button type="submit" class="btn btn-primary ripple-btn" data-i18n="saveAccBtn">खाता सेव करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ledger Drawer -->
+  <div id="ledger-drawer" class="drawer-overlay" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h3 id="drawer-cust-name">खाता बही</h3>
+          <p id="drawer-cust-sub" class="card-sub">--</p>
+        </div>
+        <button class="icon-btn" id="close-ledger-drawer" aria-label="Close">✕</button>
+      </div>
+      <div class="drawer-body" id="drawer-body-content"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Quick Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-bottom-item active" data-view="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="9" rx="2" />
+        <rect x="14" y="3" width="7" height="5" rx="2" />
+        <rect x="14" y="12" width="7" height="9" rx="2" />
+        <rect x="3" y="16" width="7" height="5" rx="2" />
+      </svg>
+      <span data-i18n="mobHome">होम</span>
+    </button>
+    <button type="button" class="mobile-bottom-item" data-view="billing">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+        <path d="M8 7h8" />
+        <path d="M8 11h8" />
+      </svg>
+      <span data-i18n="mobEntry">बिलिंग</span>
+    </button>
+    <button type="button" class="mobile-bottom-item" data-view="customers">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+      </svg>
+      <span data-i18n="mobAccounts">खाते</span>
+    </button>
+    <button type="button" class="mobile-bottom-item" data-view="collection">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+      </svg>
+      <span data-i18n="mobRates">रेट</span>
+    </button>
+    <button type="button" class="mobile-bottom-item" data-view="reports">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 3v18h18" />
+        <path d="m19 9-5 5-4-4-3 3" />
+      </svg>
+      <span data-i18n="mobReports">रिपोर्ट</span>
+    </button>
+    <button type="button" class="mobile-bottom-item" data-view="vlc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+      </svg>
+      <span data-i18n="mobVlc">VLC</span>
+    </button>
+    <button type="button" class="mobile-bottom-item" data-view="vlc-pro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <path d="M9 15l2 2 4-4" />
+      </svg>
+      <span data-i18n="mobVlcPro">ProData</span>
+    </button>
+  </nav>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js?v=17"></script>
+  <script src="js/i18n.js?v=17"></script>
+  <script src="js/animations.js?v=17"></script>
+  <script src="js/app.js?v=17"></script>
+</body>
+
+</html>

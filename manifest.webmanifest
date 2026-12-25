@@ -1,0 +1,18 @@
+{
+  "name": "Narendra DAIRY POINT — मिल्क डेयरी बिलिंग सॉफ्टवेयर",
+  "short_name": "Narendra Dairy",
+  "description": "प्राइवेट दूध एंट्री, VLC मिल्क बिल, फैट, SNF और बिल प्रिंट/PDF सॉफ्टवेयर",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#2563eb",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
