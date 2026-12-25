@@ -1,14 +1,14 @@
-const CACHE_NAME = "billing-milk-pwa-v17";
+const CACHE_NAME = "billing-milk-pwa-v18";
 const ASSETS = [
   "./",
   "./index.html",
-  "./css/styles.css?v=17",
-  "./js/data.js?v=17",
-  "./js/i18n.js?v=17",
-  "./js/animations.js?v=17",
-  "./js/app.js?v=17",
+  "./styles.css?v=18",
+  "./data.js?v=18",
+  "./i18n.js?v=18",
+  "./animations.js?v=18",
+  "./app.js?v=18",
   "./manifest.webmanifest",
-  "./icons/icon.svg"
+  "./icon.svg"
 ];
 
 self.addEventListener("install", event => {

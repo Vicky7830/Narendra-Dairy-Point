@@ -17,24 +17,21 @@ Bilingual (**Hindi + English**) static web & installable **PWA** billing softwar
 narendra-dairy-point/
 ├── index.html              # App shell, 7 views, modals & ledger drawer
 ├── manifest.webmanifest    # PWA manifest
-├── sw.js                   # Network-first offline Service Worker (v17)
+├── sw.js                   # Network-first offline Service Worker (v18)
 ├── .nojekyll               # Direct static hosting support (GitHub Pages)
-├── css/
-│   └── styles.css          # Theme tokens, animations, dot-matrix & responsive layout
-├── js/
-│   ├── data.js             # localStorage persistence, Fat/SNF & VLC Pro Data engines
-│   ├── i18n.js             # Hindi + English translations
-│   ├── animations.js       # Counters, ripples, toasts
-│   └── app.js              # Controller, progressive wizards, edit & auto-save logic
-└── icons/
-    └── icon.svg            # App icon
+├── styles.css              # Theme tokens, animations, dot-matrix & responsive layout
+├── data.js                 # localStorage persistence, Fat/SNF & VLC Pro Data engines
+├── i18n.js                 # Hindi + English translations
+├── animations.js           # Counters, ripples, toasts
+├── app.js                  # Controller, progressive wizards, edit & auto-save logic
+└── icon.svg                # App icon
 ```
 
 ## Run Locally or Publish (Public Static Code)
 
 Because all paths are relative (`./`) and there are zero build tools required, you can publish directly to any static host:
 
-- **Local preview**: Serve this folder with any static HTTP server (e.g. `http://localhost:8765/?v=17`).
+- **Local preview**: Serve this folder with any static HTTP server (e.g. `http://localhost:8765/?v=18`).
 - **GitHub Pages**: Push the extracted files to a GitHub repository and enable **Settings → Pages → Deploy from branch (`main` / `root`)**.
 - **Netlify / Vercel / Cloudflare Pages**: Drag-and-drop the folder/zip or connect the repository with **no build command** and publish directory `.`.
 - **cPanel / Plesk (`public_html` / `httpdocs`)**: Upload `narendra-dairy-point-public.zip` and extract into the web root.
